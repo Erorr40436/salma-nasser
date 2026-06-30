@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salma Nasser | Expert 3D Responsive Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-dark: #090d16;
+            --primary-glow: #6366f1;
+            --secondary-glow: #0ea5e9;
+            --text-base: #f8fafc;
+            --text-darker: #94a3b8;
+            --card-glass: rgba(15, 23, 42, 0.45);
+            --card-border: rgba(255, 255, 255, 0.06);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-base);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary-glow), var(--secondary-glow));
+            border-radius: 20px;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 50vw;
+            height: 50vh;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+            top: -10%;
+            right: -10%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            width: 60vw;
+            height: 60vh;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 60%);
+            bottom: -10%;
+            left: -10%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 13, 22, 0.5);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to right, #ffffff, var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-darker);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-base);
+        }
+
+        .hero {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 24px;
+            perspective: 1000px; /* لتمكين العرض ثلاثي الأبعاد */
+        }
+
+        .card-3d-box {
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 60px 40px;
+            border-radius: 32px;
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            position: relative;
+            transition: transform 0.1s ease-out; /* حركة أنعم عند التموج */
+        }
+
+        .card-inner {
+            transform: translateZ(50px); /* دفع المحتوى للأمام */
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.08);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 6px 18px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 60px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: linear-gradient(to bottom, #ffffff 70%, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-container {
+            font-size: clamp(16px, 3vw, 22px);
+            color: var(--secondary-glow);
+            font-weight: 500;
+            margin-bottom: 25px;
+            min-height: 30px;
+        }
+
+        .hero p {
+            color: var(--text-darker);
+            font-size: clamp(14px, 2vw, 16px);
+            line-height: 1.7;
+            max-width: 520px;
+            margin: 0 auto 40px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-glow), #4f46e5);
+            color: white;
+            padding: 15px 38px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 12px 24px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .projects-wrapper {
+            padding: 100px 5% 140px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-darker);
+            font-size: clamp(14px, 2vw, 16px);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 25px;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out, border-color 0.3s ease;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .project-image-container {
+            width: 100%;
+            height: 180px;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .project-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image-container img {
+            transform: scale(1.08);
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--text-darker);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tags-container span {
+            background: rgba(255, 255, 255, 0.04);
+            color: #cbd5e1;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .project-url {
+            color: var(--primary-glow);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s ease;
+        }
+
+        .project-url:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+            .card-3d-box {
+                padding: 45px 25px;
+            }
+            .card-3d-box, .project-card {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-2"></div>
+
+    <nav>
+        <div class="logo">SALMA.DEV</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="card-3d-box" id="heroCard">
+            <div class="card-inner">
+                <span class="badge">Architecture Focused</span>
+                <h1>Salma Nasser</h1>
+                <div class="typing-container" id="typewriter"></div>
+                <p>Developing high-fidelity, fluid cross-platform ecosystems under strict engineering guidelines, production caching, and clean execution paths.</p>
+                <a href="#projects" class="btn">View Systems Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects-wrapper" id="projects">
+        <div class="section-title">
+            <h2>Architected Applications</h2>
+            <p>Production blueprints optimizing complex logic into beautiful micro-interactions.</p>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div>
+                    <div class="project-image-container">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80" alt="Egyptian Museum App Preview">
+                    </div>
+                    <h3>Egyptian Museum App</h3>
+                    <p>An immersive digital curation engine bridging historic relics seamlessly online. Incorporates highly synchronized reactive states.</p>
+                </div>
+                <div>
+                    <div class="tags-container">
+                        <span>Flutter</span>
+                        <span>Cubit Engine</span>
+                        <span>Hive Local DB</span>
+                    </div>
+                    <a href="#" class="project-url">Launch Architecture <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-image-container">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80" alt="E-Commerce Core Preview">
+                    </div>
+                    <h3>E-Commerce Suite</h3>
+                    <p>Enterprise modular shopping environment designed to scale. Processes heavy transaction logic, caching, and custom global carts.</p>
+                </div>
+                <div>
+                    <div class="tags-container">
+                        <span>Flutter</span>
+                        <span>Provider Framework</span>
+                        <span>Dio Network Engine</span>
+                    </div>
+                    <a href="#" class="project-url">Launch Architecture <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-image-container">
+                        <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=500&q=80" alt="Todo Suite Preview">
+                    </div>
+                    <h3>Todo Productivity Suite</h3>
+                    <p>Minimalist micro-assistant designed to erase friction. Emphasizes swift database operations and smooth visual updates.</p>
+                </div>
+                <div>
+                    <div class="tags-container">
+                        <span>Flutter</span>
+                        <span>Cubit Pipeline</span>
+                        <span>Async Sync Core</span>
+                    </div>
+                    <a href="#" class="project-url">Launch Architecture <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // تأثير الكتابة التلقائية
+        const words = ["Mobile Application Developer", "Flutter Developer", "UI/UX Architecture Enthusiast"];
+        let i = 0;
+        let timer;
+
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.getElementById('typewriter').innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2000);
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 80);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = words[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.getElementById('typewriter').innerHTML = word.join("");
+                } else {
+                    if (words.length > (i + 1)) {
+                        i++;
+                    } else {
+                        i = 0;
+                    }
+                    setTimeout(typingEffect, 500);
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 40);
+            };
+            loopDeleting();
+        }
+        typingEffect();
+
+        // تأثير الـ 3D المطور والمعالج
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+        if (!isTouchDevice) {
+            // كارت الهيرو الرئيسي
+            const heroCard = document.getElementById('heroCard');
+            const heroSection = document.querySelector('.hero');
+
+            heroSection.addEventListener('mousemove', (e) => {
+                const rect = heroCard.getBoundingClientRect();
+                const x = e.clientX - rect.left - (rect.width / 2); 
+                const y = e.clientY - rect.top - (rect.height / 2); 
+
+                // حساب زوايا الدوران بناءً على مسافة الماوس من السنتر
+                const rotateX = -(y / (rect.height / 2)) * 15; 
+                const rotateY = (x / (rect.width / 2)) * 15; 
+
+                heroCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            heroSection.addEventListener('mouseleave', () => {
+                heroCard.style.transition = 'transform 0.5s ease-out';
+                heroCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+
+            heroSection.addEventListener('mouseenter', () => {
+                heroCard.style.transition = 'none';
+            });
+
+            // كروت المشاريع
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left - (rect.width / 2);
+                    const y = e.clientY - rect.top - (rect.height / 2);
+
+                    const rotateX = -(y / (rect.height / 2)) * 10;
+                    const rotateY = (x / (rect.width / 2)) * 10;
+
+                    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transition = 'transform 0.5s ease-out';
+                    card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+                });
+
+                card.addEventListener('mouseenter', () => {
+                    card.style.transition = 'none';
+                });
+            });
+        }
+    </script>
+</body>
+</html>
